@@ -31,15 +31,34 @@
 - Hero and tour images: `sizes` for their tall mobile crop (sharper on phones, larger downloads)
 - Builds need Node 24 (`nvm use 24`); Node 22.19 is too old for Astro
 
+## Go-live: Tuesday, 1 December 2026
+
+Requested by Dennis Stoz on 2026-11-25 ("Aurea letzte Korrektur"), including the standard SEO/GEO setup.
+
+SEO/GEO is in place (checked 2026-11-25): meta description, canonical and Open Graph on every page, sitemap.xml, robots.txt (all crawlers incl. AI bots allowed), llms.txt, JSON-LD (ApartmentComplex, FAQPage). Staging stays noindex via deploy.sh.
+
+Blocking:
+
+- Content: FAQ answers and Baubeschrieb texts are still lorem ipsum (`src/data/content.ts`). The FAQPage JSON-LD would publish the placeholder answers to search engines and AI tools: get the texts, or hide the FAQ page and its JSON-LD until they arrive
+- Baubeschrieb PDF: `links.constructionPdf` in `src/data/site.ts` is empty, the button on Wohnen links nowhere
+- Production web root: `WEBROOT_PRODUCTION` in `deploy.sh` is empty (likely `/aurea-reichenburg.ch/public`, confirm with `pwd`), back up the Laravel landing page first
+- Startseite, "Etappe für Etappe": add the view Dennis sent (which number is where), in the text part at position 1 or 2, tighten the text around it
+
+Before go-live:
+
+- Adobe Fonts kit jbj1dvt: set font-display to swap, allow the domain
+- Roxy widget (kimiyu) is in Base.astro since 8a571a6: confirm it should go live
+- Re-run PageSpeed on staging (median of 2–3 runs); mobile images are larger since 850b51f
+
+After go-live:
+
+- Register the site in Google Search Console and submit the sitemap
+- Re-run PageSpeed on production
+
 ## Next
 
-- Content: FAQ answers, Baubeschrieb texts and PDF (placeholders in `src/data/content.ts`, `links.constructionPdf`)
 - High-res original of the hero rendering (courtyard; currently 2000 px extracted from the PDF)
 - Beyonity navigator: 104 MB / CLS from the iframe, ask Beyonity for a lighter variant or load on click
-- Adobe Fonts kit jbj1dvt: set font-display to swap, allow the domain
-- Re-run PageSpeed on staging (median of 2–3 runs); mobile images are larger since 850b51f
-- Production: web root in `deploy.sh` (likely `/aurea-reichenburg.ch/public`, confirm with `pwd`), back up the Laravel landing page first
-- Roxy widget (kimiyu) is in Base.astro since 8a571a6: confirm it should go live
 
 ## Local testing
 
