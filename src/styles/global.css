@@ -4,6 +4,9 @@
   /* 1 spacing unit = 1px (in rem), so px-20 is 20px */
   --spacing: 0.0625rem;
 
+  /* 1792 px: the text column of a Split is wide enough for the move-in dates and the isometry side by side */
+  --breakpoint-3xl: 112rem;
+
   --color-olive: #535e43;
   --color-sand: #e0c5a2;
   --color-oxblood: #964f4c;

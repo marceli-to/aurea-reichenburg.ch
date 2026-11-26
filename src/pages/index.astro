@@ -6,6 +6,8 @@ import Prose from '../components/Prose.astro';
 import Button from '../components/Button.astro';
 import Slider from '../components/Slider.astro';
 import Img from '../components/Img.astro';
+import { Picture } from 'astro:assets';
+import isometrie from '../assets/images/aurea-isometrie.png';
 import Logo from '../assets/icons/logo-aurea.svg';
 import IconSchwimmteich from '../assets/icons/icon-schwimmteich.svg';
 import IconSchrebergaerten from '../assets/icons/icon-schrebergaerten.svg';
@@ -113,24 +115,41 @@ const icons = {
   <Split tone="olive" media="left">
     <Heading>etappe<br />für etappe.</Heading>
     <Prose class="mt-32 lg:mt-48">
-      <p>Die drei Gebäude werden etappenweise fertiggestellt. Entsprechend erfolgt auch die Vermietung gestaffelt.</p>
-      <p>Die voraussichtlichen Bezugstermine sind wie folgt:</p>
-      <dl>
-        {
-          moveIn.map(({ building, date }) => (
-            <div class="flex">
-              <dt class="w-104 shrink-0 text-h5 font-bold lg:w-140">{building}:</dt>
-              <dd>{date}</dd>
-            </div>
-          ))
-        }
-      </dl>
+      <p>
+        Die drei Gebäude werden etappenweise fertiggestellt. Entsprechend erfolgt auch die Vermietung gestaffelt.<br />
+        Die voraussichtlichen Bezugstermine sind wie folgt:
+      </p>
+      {/* Move-in dates beside the isometry that shows which number is which building; below the dates where the column is narrow */}
+      <div class="flex flex-col gap-20 3xl:flex-row 3xl:gap-24" data-move-in>
+        <dl class="shrink-0">
+          {
+            moveIn.map(({ building, date }) => (
+              <div class="flex">
+                <dt class="w-104 shrink-0 text-h5 font-bold lg:w-140">{building}:</dt>
+                <dd>{date}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <Picture
+          src={isometrie}
+          alt="Isometrie der Überbauung: Haus 11 links, Haus 18 oben rechts, Haus 9 unten rechts beim Schwimmteich"
+          widths={[320, 480, 640, 960]}
+          sizes="(min-width: 112rem) 340px, (min-width: 26rem) 360px, calc(100vw - 40px)"
+          formats={['avif', 'webp']}
+          fallbackFormat="png"
+          quality={80}
+          loading="lazy"
+          decoding="async"
+          class="h-auto w-full max-w-360 3xl:min-w-0 3xl:flex-1"
+        />
+      </div>
       <p>
         Ab dem {applicationsFrom} können Bewerbungen für die Wohneinheiten in Haus 11 eingereicht werden.<br />
         Wählen Sie Ihre Wunschwohnung direkt im Navigator aus und reichen Sie Ihre Bewerbung über den bereitgestellten Link digital
-        ein.
+        ein.<br />
+        Für die Wohnungen in Haus 9 und 18 können Sie sich zu einem späteren Zeitpunkt bewerben.
       </p>
-      <p>Für die Wohnungen in Haus 9 und 18 können Sie sich zu einem späteren Zeitpunkt bewerben.</p>
     </Prose>
     <div class="mt-20 flex justify-end lg:mt-32"><Button href={links.navigator}>zum navigator</Button></div>
     <Slider slot="media" images={sliders.etappe} label="Bilder der Wohnungen" />

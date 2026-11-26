@@ -31,6 +31,10 @@
 - Hero and tour images: `sizes` for their tall mobile crop (sharper on phones, larger downloads)
 - Builds need Node 24 (`nvm use 24`); Node 22.19 is too old for Astro
 
+## Done (2026-11-26)
+
+- Startseite «etappe für etappe»: isometry of the three houses (`src/assets/images/aurea-isometrie.png`, transparent, Chur/Zürich labels in white) beside the move-in dates from 1792 px (new `3xl` breakpoint), below them on narrower columns; paragraphs merged so the text stays compact
+
 ## Go-live: Tuesday, 1 December 2026
 
 Requested by Dennis Stoz on 2026-11-25 ("Aurea letzte Korrektur"), including the standard SEO/GEO setup.
@@ -42,16 +46,18 @@ Blocking:
 - Content: FAQ answers and Baubeschrieb texts are still lorem ipsum (`src/data/content.ts`). The FAQPage JSON-LD would publish the placeholder answers to search engines and AI tools: get the texts, or hide the FAQ page and its JSON-LD until they arrive
 - Baubeschrieb PDF: `links.constructionPdf` in `src/data/site.ts` is empty, the button on Wohnen links nowhere
 - Production web root: `WEBROOT_PRODUCTION` in `deploy.sh` is empty (likely `/aurea-reichenburg.ch/public`, confirm with `pwd`), back up the Laravel landing page first
-- Startseite, "Etappe für Etappe": add the view Dennis sent (which number is where), in the text part at position 1 or 2, tighten the text around it
+- Domain redirect: the live domain answers `aurea-reichenburg.ch` with a 301 to `www.` (nginx, hosting level). Our `.htaccess` sends www to the apex, so both together loop. Turn the hosting redirect off (or point it at the apex) before deploying, or make www canonical (`site` in astro.config.mjs and the .htaccess rule)
 
 Before go-live:
 
-- Adobe Fonts kit jbj1dvt: set font-display to swap, allow the domain
+- Adobe Fonts kit jbj1dvt: set font-display to swap, allow the domain; Mapbox token: allow the live domain
 - Roxy widget (kimiyu) is in Base.astro since 8a571a6: confirm it should go live
 - Re-run PageSpeed on staging (median of 2–3 runs); mobile images are larger since 850b51f
 
 After go-live:
 
+- Check https://aurea-reichenburg.ch/robots.txt (sitemap line, no `Disallow`) and that no X-Robots-Tag header is sent
+- Old landing page URLs `/impressum` and `/datenschutz` reach the new pages (Apache adds the slash)
 - Register the site in Google Search Console and submit the sitemap
 - Re-run PageSpeed on production
 
