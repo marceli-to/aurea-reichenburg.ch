@@ -11,7 +11,8 @@ const { class: className } = Astro.props;
 <div
   class:list={[
     '[&>*+*]:mt-20 lg:[&>*+*]:mt-32 [&>h2+p]:mt-0 [&>h3+p]:mt-0 [&>p+dl]:mt-4 [&>p+[data-move-in]]:mt-4',
-    '[&_h2]:text-h5 [&_h2]:font-bold [&_h3]:text-h5 [&_h3]:font-bold',
+    // Lead-ins wrap like running text (full lines), not balanced like the display headings
+    '[&_h2]:text-h5 [&_h2]:font-bold [&_h2]:text-pretty [&_h3]:text-h5 [&_h3]:font-bold [&_h3]:text-pretty',
     className,
   ]}
 >
