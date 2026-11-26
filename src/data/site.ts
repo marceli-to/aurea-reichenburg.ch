@@ -47,7 +47,7 @@ export const legalNav = [
 export const links = {
   /** «zum navigator» buttons: the Angebot page, where the navigator is embedded */
   navigator: '/angebot/',
-  constructionPdf: '',
+  constructionPdf: '/aurea-baubeschrieb.pdf',
   municipality: 'https://www.reichenburg.ch',
   instagram: 'https://www.instagram.com/sanjo.ch/',
   // From the Figma design

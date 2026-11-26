@@ -13,8 +13,9 @@ import IconSchwimmteich from '../assets/icons/icon-schwimmteich.svg';
 import IconSchrebergaerten from '../assets/icons/icon-schrebergaerten.svg';
 import IconSpielflaeche from '../assets/icons/icon-spielflaeche.svg';
 import IconSauna from '../assets/icons/icon-sauna.svg';
+import IconEmobility from '../assets/icons/icon-emobility.svg';
 import { images, sliders } from '../data/images';
-import { apartments, applicationsFrom, highlights, moveIn } from '../data/content';
+import { apartments, applicationsFrom, highlights, moveIn, moveInNote } from '../data/content';
 import { links } from '../data/site';
 import { blob, blobShape, reveal } from '../lib/ui';
 
@@ -23,6 +24,7 @@ const icons = {
   schrebergaerten: IconSchrebergaerten,
   spielflaeche: IconSpielflaeche,
   sauna: IconSauna,
+  emobility: IconEmobility,
 };
 ---
 
@@ -84,8 +86,8 @@ const icons = {
       </p>
       <p>
         <strong class="text-h5 font-bold">auréa</strong> steht für modernes und verantwortungsbewusstes Wohnen: Alle Wohnungen werden im Minergie-Standard realisiert und
-        erfüllen höchste Anforderungen an Energieeffizienz und Wohnqualität. Der hochwertige Innenausbau mit edlen Materialien im
-        Wohn- und Schlafbereich unterstreicht den Anspruch an Nachhaltigkeit, Ästhetik und Wohnkomfort.
+        erfüllen höchste Anforderungen an Energieeffizienz und Wohnqualität. Der hochwertige Innenausbau mit edlen Materialien
+        unterstreicht den Anspruch an Nachhaltigkeit, Ästhetik und Wohnkomfort.
       </p>
     </Prose>
     <div class="mt-20 flex justify-end lg:mt-32"><Button href="/angebot/">angebot</Button></div>
@@ -117,7 +119,7 @@ const icons = {
     <Prose class="mt-32 lg:mt-48">
       <p>
         Die drei Gebäude werden etappenweise fertiggestellt. Entsprechend erfolgt auch die Vermietung gestaffelt.<br />
-        Die voraussichtlichen Bezugstermine sind wie folgt:
+        Die voraussichtlichen Bezugstermine* sind wie folgt:
       </p>
       {/* Move-in dates beside the isometry that shows which number is which building; below the dates where the column is narrow */}
       <div class="flex flex-col gap-20 3xl:flex-row 3xl:gap-24" data-move-in>
@@ -150,6 +152,7 @@ const icons = {
         ein.<br />
         Für die Wohnungen in Haus 9 und 18 können Sie sich zu einem späteren Zeitpunkt bewerben.
       </p>
+      <p>* {moveInNote}</p>
     </Prose>
     <div class="mt-20 flex justify-end lg:mt-32"><Button href={links.navigator}>zum navigator</Button></div>
     <Slider slot="media" images={sliders.etappe} label="Bilder der Wohnungen" />

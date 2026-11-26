@@ -13,12 +13,12 @@ const faqLd = {
   mainEntity: faq.map(({ question, answer }) => ({
     '@type': 'Question',
     name: question,
-    acceptedAnswer: { '@type': 'Answer', text: answer },
+    acceptedAnswer: { '@type': 'Answer', text: answer.replace(/<\/(p|li)>/g, ' ').replace(/<[^>]+>/g, '').trim() },
   })),
 };
 ---
 
-<Base title="Häufige Fragen" description="Antworten zu Bezugstermin, Bewerbung, Unterlagen, Haustieren, Parkplätzen, Besichtigung, Sauna, Schwimmteich und Schrebergärten von auréa in Reichenburg SZ.">
+<Base title="Häufige Fragen" description="Antworten zu Bezugstermin, Bewerbung, Unterlagen, Haustieren, Parkplätzen, Besichtigung, E-Mobility, Sauna, Schwimmteich, Schrebergärten und Baufortschritt von auréa in Reichenburg SZ.">
   <script type="application/ld+json" set:html={JSON.stringify(faqLd)} slot="head" />
   <section data-tone="sand" class="bg-sand px-20 py-48 text-olive md:px-64 lg:py-140">
     <div class:list={['mx-auto max-w-narrow', reveal]} data-reveal>

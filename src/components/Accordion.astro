@@ -5,6 +5,7 @@
 // The panel animates its height (::details-content with interpolate-size, where supported) and clips while it
 // does, so the spacing is plain padding: 8 px under the title, 8 px under the answer, plus 8 px under the row,
 // which makes 16 px at the bottom both closed and open.
+// The answer is HTML (paragraphs, lists with a dash as in the Baubeschrieb PDF, links), 8 px between blocks.
 import Chevron from '../assets/icons/icon-chevron.svg';
 
 interface Props {
@@ -23,7 +24,10 @@ const { items, class: className } = Astro.props;
           {question}
           <Chevron class="size-20 shrink-0 rotate-180 transition-transform duration-300 group-open:rotate-0" aria-hidden="true" />
         </summary>
-        <p class="pb-8">{answer}</p>
+        <div
+          class="pb-8 [&>*+*]:mt-8 [&_li]:relative [&_li]:pl-16 [&_li]:before:absolute [&_li]:before:left-0 [&_li]:before:content-['–'] [&_a]:hover:no-underline"
+          set:html={answer}
+        />
       </details>
     ))
   }
