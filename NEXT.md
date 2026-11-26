@@ -40,8 +40,8 @@
   - Move-in dates 01.02 / 01.04 / 01.06.2028 with footnote (`moveInNote`); E-Mobility highlight (icon from the client SVG)
   - Angebot, Wohnen, Lage copy updated; Lage section 2 now «dihei in richäburg.», «Obere Allmeind» removed everywhere
   - Angebot: subheading «60 Mietwohnungen in drei Mehrfamilienhäusern» removed (not in the client text)
-- Lead-ins in `Prose` (h2/h3) wrap with `text-pretty`; the global `text-balance` on headings left long questions half-width
   - Open with the client: Schrebergärten answer «… Nutzungsperiode hinweg frei verfügt …» is ungrammatical (left as written)
+- Lead-ins in `Prose` (h2/h3) wrap with `text-pretty`; the global `text-balance` on headings left long questions half-width
 
 ## Go-live: Tuesday, 1 December 2026
 
