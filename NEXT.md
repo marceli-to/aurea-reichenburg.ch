@@ -34,6 +34,12 @@
 ## Done (2026-11-26)
 
 - Startseite «etappe für etappe»: isometry of the three houses (`src/assets/images/aurea-isometrie.png`, transparent, Chur/Zürich labels in white) beside the move-in dates from 1792 px (new `3xl` breakpoint), below them on narrower columns; paragraphs merged so the text stays compact
+- Client text V04 (`261123 text für webseite_V04_korr.docx`; green = new, red struck = delete, blue = page labels):
+  - Real FAQ answers (13 questions; ausmessen dropped, E-Auto and Baufortschritt added) and Baubeschrieb (11.2026, «Umgebung» dropped); Accordion answers are HTML (paragraphs, dash lists, links)
+  - Baubeschrieb PDF at `public/aurea-baubeschrieb.pdf`, behind the Wohnen button
+  - Move-in dates 01.02 / 01.04 / 01.06.2028 with footnote (`moveInNote`); E-Mobility highlight (icon from the client SVG)
+  - Angebot, Wohnen, Lage copy updated; Lage section 2 now «dihei in richäburg.», «Obere Allmeind» removed everywhere
+  - Open with the client: Schrebergärten answer «… Nutzungsperiode hinweg frei verfügt …» is ungrammatical (left as written)
 
 ## Go-live: Tuesday, 1 December 2026
 
@@ -43,8 +49,6 @@ SEO/GEO is in place (checked 2026-11-25): meta description, canonical and Open G
 
 Blocking:
 
-- Content: FAQ answers and Baubeschrieb texts are still lorem ipsum (`src/data/content.ts`). The FAQPage JSON-LD would publish the placeholder answers to search engines and AI tools: get the texts, or hide the FAQ page and its JSON-LD until they arrive
-- Baubeschrieb PDF: `links.constructionPdf` in `src/data/site.ts` is empty, the button on Wohnen links nowhere
 - Production web root: `WEBROOT_PRODUCTION` in `deploy.sh` is empty (likely `/aurea-reichenburg.ch/public`, confirm with `pwd`), back up the Laravel landing page first
 - Domain redirect: the live domain answers `aurea-reichenburg.ch` with a 301 to `www.` (nginx, hosting level). Our `.htaccess` sends www to the apex, so both together loop. Turn the hosting redirect off (or point it at the apex) before deploying, or make www canonical (`site` in astro.config.mjs and the .htaccess rule)
 
