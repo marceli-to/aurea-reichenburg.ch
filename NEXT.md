@@ -57,7 +57,7 @@ Blocking:
 Before go-live:
 
 - Adobe Fonts kit jbj1dvt: set font-display to swap, allow the domain; Mapbox token: allow the live domain
-- Roxy widget (kimiyu) is in Base.astro since 8a571a6: confirm it should go live
+- Roxy widget (kimiyu) removed before go-live (was in Base.astro since 8a571a6)
 - Re-run PageSpeed on staging (median of 2–3 runs); mobile images are larger since 850b51f
 
 After go-live:
