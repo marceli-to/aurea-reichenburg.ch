@@ -13,11 +13,12 @@ import { embeds } from '../data/site';
   description="60 Mietwohnungen mit 2.5 bis 5.5 Zimmern in drei Mehrfamilienhäusern in Reichenburg SZ – mit Schwimmteich, Sauna, Spielfläche, Schrebergärten und Photovoltaikanlage."
 >
   {/* Beyonity apartment navigator (Figma: iframe, loads with the page, 1920 × 1000 / 393 × 640). From sm no taller
-      than the window below the header, or the navigator's own filter button at the bottom ends up off screen. */}
+      than the window below the header, or the navigator's own filter button at the bottom ends up off screen. w-full: without
+      it the browser derives the width from the capped height via the aspect ratio and leaves a white strip on the right. */}
   <section
     id="navigator"
     aria-label="Wohnungsnavigator"
-    class="relative h-640 bg-olive sm:aspect-video sm:h-auto sm:max-h-below-header sm:min-h-448 lg:aspect-hero lg:max-h-below-header-lg"
+    class="relative h-640 w-full bg-olive sm:aspect-video sm:h-auto sm:max-h-below-header sm:min-h-448 lg:aspect-hero lg:max-h-below-header-lg"
   >
     <iframe
       src={embeds.navigator}
