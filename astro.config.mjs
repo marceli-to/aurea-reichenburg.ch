@@ -7,6 +7,8 @@ export default defineConfig({
   // staging domain for staging builds
   site: process.env.SITE_URL || 'https://aurea-reichenburg.ch',
   trailingSlash: 'always',
+  // The site's CSS is small (~7 KB per page), so it goes into each page instead of render-blocking requests
+  build: { inlineStylesheets: 'always' },
   // Fixed IPv4 address and its own port, so it runs next to the other Astro projects
   server: { host: '127.0.0.1', port: 4323 },
   vite: {

@@ -1,0 +1,73 @@
+---
+// The home hero image with art direction. In a portrait window the 16:10 rendering fills the height and is cropped to
+// a narrow strip, but a single srcset still has to fetch it at full width (2000 px, ~490 KB AVIF) for that strip to be
+// sharp. Portrait windows therefore get a portrait crop at the same pixel density, a third of the bytes. This is the
+// page's LCP element on mobile.
+import { getImage } from 'astro:assets';
+import type { Rendering } from '../data/images';
+
+interface Props {
+  image: Rendering;
+  /** CSS sizes for the landscape image */
+  sizes: string;
+}
+
+const { image, sizes } = Astro.props;
+const { src } = image;
+const position = image.position ?? 'center';
+
+// Portrait crop 5:8 at full source height: narrow phones (≈ 9:16 below the header) fill their height with it, wider
+// portrait windows up to 3:4 fill their width and lose a little at the top and bottom
+const PORTRAIT_MEDIA = '(max-aspect-ratio: 3/4)';
+const portraitHeight = src.height;
+const portraitWidth = Math.round((portraitHeight * 5) / 8);
+const portraitWidths = [480, 640, portraitWidth].filter((w, i, all) => w <= portraitWidth && all.indexOf(w) === i);
+const landscapeWidths = [480, 768, 1024, 1440, 1920, 2560].filter((w) => w <= src.width);
+if (!landscapeWidths.includes(src.width) && src.width < 2560) landscapeWidths.push(src.width);
+
+const formats = ['avif', 'webp'] as const;
+// AVIF at 80 comes out larger than WebP at 80 for this rendering; at 60 it looks the same at 1:1 and is ~40 % smaller
+const qualityFor = (format: string) => (format === 'avif' ? 60 : 80);
+
+async function srcset(widths: number[], format: string, crop: boolean) {
+  const variants = await Promise.all(
+    widths.map((width) =>
+      getImage({
+        src,
+        width,
+        ...(crop ? { height: Math.round((width * 8) / 5), fit: 'cover' as const, position } : {}),
+        format,
+        quality: qualityFor(format),
+      }),
+    ),
+  );
+  return variants.map((v, i) => `${v.src} ${widths[i]}w`).join(', ');
+}
+
+const portraitSources = await Promise.all(
+  formats.map(async (format) => ({ type: `image/${format}`, srcset: await srcset(portraitWidths, format, true) })),
+);
+const landscapeSources = await Promise.all(
+  formats.map(async (format) => ({ type: `image/${format}`, srcset: await srcset(landscapeWidths, format, false) })),
+);
+const fallback = await getImage({ src, width: src.width, format: 'jpg', quality: qualityFor('jpg') });
+const fallbackSrcset = await srcset(landscapeWidths, 'jpg', false);
+---
+
+<picture>
+  {portraitSources.map((s) => <source media={PORTRAIT_MEDIA} type={s.type} srcset={s.srcset} sizes="100vw" />)}
+  {landscapeSources.map((s) => <source type={s.type} srcset={s.srcset} sizes={sizes} />)}
+  <img
+    src={fallback.src}
+    srcset={fallbackSrcset}
+    sizes={sizes}
+    alt={image.alt}
+    width={src.width}
+    height={src.height}
+    loading="eager"
+    fetchpriority="high"
+    decoding="sync"
+    class="size-full object-cover"
+    style={image.position ? `object-position: ${image.position}` : undefined}
+  />
+</picture>
