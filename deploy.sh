@@ -12,8 +12,8 @@ cd "$(dirname "$0")"
 
 HOST=aurea-reichenbur@aurea-reichenburg.ch
 PORT=2121
-# TODO: web roots on the server (absolute paths), one per domain
-WEBROOT_PRODUCTION=
+# Web roots on the server (absolute paths), one per domain
+WEBROOT_PRODUCTION=/aurea-reichenburg.ch/public
 WEBROOT_STAGING=/staging.aurea-reichenburg.ch/public
 TARGET=staging
 DRY_RUN=()
