@@ -12,8 +12,9 @@ cd "$(dirname "$0")"
 
 HOST=aurea-reichenbur@aurea-reichenburg.ch
 PORT=2121
-# Web roots on the server (absolute paths), one per domain
-WEBROOT_PRODUCTION=/aurea-reichenburg.ch/public
+# Web roots on the server (absolute paths in the SSH chroot), one per domain. Plesk keeps the main domain in
+# /httpdocs; its document root is set to httpdocs/public
+WEBROOT_PRODUCTION=/httpdocs/public
 WEBROOT_STAGING=/staging.aurea-reichenburg.ch/public
 TARGET=staging
 DRY_RUN=()

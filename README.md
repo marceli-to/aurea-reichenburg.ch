@@ -36,4 +36,4 @@ in Figma, because the designer's desktop Adelle Sans Regular runs narrower than 
 
 `./deploy.sh` (staging) or `./deploy.sh production`, `--dry-run` to preview. Builds the committed state, needs
 `PUBLIC_MAPBOX_TOKEN` in `.env`. Staging gets a noindex header and a blocking robots.txt.
-SSH: `aurea-reichenbur@aurea-reichenburg.ch`, port 2121 (password). The web roots at the top of `deploy.sh` are still empty.
+SSH: `aurea-reichenbur@aurea-reichenburg.ch`, port 2121 (password). Web roots (set at the top of `deploy.sh`): production `/httpdocs/public`, staging `/staging.aurea-reichenburg.ch/public`.
